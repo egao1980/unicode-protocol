@@ -1,0 +1,23 @@
+;;; cl-repo.lock -- auto-generated, do not edit
+((:system "bordeaux-threads" :version "0.9.4" :index-digest
+  "sha256:15f113bba08e33a834563003cc0c292b46efdca7d0e8e036a6558258268f4270"
+  :registry "https://ghcr.io")
+ (:system "cl-ppcre" :version "2.1.2" :index-digest
+  "sha256:e42e6351e1bae1fd27c83ec90c69d38b89d1b5e8966bbc2926a7930d8ba4d35c"
+  :registry "https://ghcr.io")
+ (:system "dissect" :version "1.0.0" :index-digest
+  "sha256:64c43441ed71b129ec7972e9f62279bfdb0c781a1c95441e781be98732ad9c6b"
+  :registry "https://ghcr.io")
+ (:system "process-protocol" :version "0.10.1" :index-digest
+  "sha256:f6d5e73815965b96417282bbee40fec688171cf6134aa94d686dddb9c69cbb00"
+  :registry "https://ghcr.io")
+ (:system "rove" :version "0.13.6" :index-digest
+  "sha256:908283ddc457ad9140ae3b8aef3b29911dcfb51ac734cc500cdd0f6bc8cf138f"
+  :registry "https://ghcr.io")
+ (:system "trivial-gray-streams" :version "2.1" :index-digest
+  "sha256:3e24b9712a66f2325b95c553d2da0e975a3646751bb061076e1b3248e22a3534"
+  :registry "https://ghcr.io"))
+;;; the project files this lock was resolved from
+(:inputs
+ (("unicode-protocol.asd"
+   "sha256:c286d1f1eaae7e5428a4e0f9291b09412bc462c5c8a1ce42a8d37d3078268add")))
