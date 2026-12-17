@@ -27,13 +27,30 @@
   (:documentation "Unicode version when assigned, e.g. (1 1 0 0), or NIL."))
 
 (defun binary-property-p (object property &key (backend *unicode-backend*))
-  "ICU hasBinaryProperty. PROPERTY is a keyword (:alphabetic, :white-space, :emoji, …)."
+  "ICU hasBinaryProperty. PROPERTY is a keyword (:alphabetic, :white-space, :emoji, …):
+the long property name from PropertyAliases.txt, downcased, _ → -.
+A PROPERTY the backend cannot answer (unknown, or not in its data) signals
+UNICODE-UNSUPPORTED with capability :PROPERTIES; it never returns NIL for it."
   (backend-binary-property-p
    (require-capability :properties (ensure-unicode-backend backend))
    (ensure-code-point object) property))
 
 (defun int-property (object property &key (backend *unicode-backend*))
-  "ICU getIntPropertyValue. Returns keyword or integer depending on PROPERTY."
+  "ICU getIntPropertyValue. Returns keyword or integer depending on PROPERTY.
+PROPERTY: the long property name from PropertyAliases.txt, downcased, _ → -
+\(:general-category, :script, :block, :word-break, :line-break …).
+
+Value spelling:
+- General_Category, Bidi_Class, East_Asian_Width: the short alias, downcased
+  (:lu, :nd, :l, :al, :na, :w).
+- Canonical_Combining_Class: an integer.
+- Every other enumerated property (Script, Block, Word_Break, Line_Break,
+  Sentence_Break, Grapheme_Cluster_Break, …): the long alias from
+  PropertyValueAliases.txt, downcased, _ and space → - (:basic-latin,
+  :canadian-aboriginal, :single-quote, :midnumlet).
+
+A PROPERTY the backend cannot answer signals UNICODE-UNSUPPORTED with
+capability :PROPERTIES."
   (backend-int-property
    (require-capability :properties (ensure-unicode-backend backend))
    (ensure-code-point object) property))

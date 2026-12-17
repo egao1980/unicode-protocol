@@ -16,13 +16,15 @@
   (:documentation "Full titlecase mapping (root/default)."))
 
 (defgeneric backend-simple-casefold (backend code-point)
-  (:documentation "Simple case fold → code point."))
+  (:documentation "Simple case fold → code point: CaseFolding.txt status C and S (never F or T);
+a code point with no such row maps to itself. (simple-casefold #x1E9E) → #xDF,
+(simple-casefold #xDF) → #xDF, (simple-casefold #xFB00) → #xFB00."))
 
 (defgeneric backend-simple-downcase (backend code-point)
-  (:documentation "Simple lowercase → code point."))
+  (:documentation "Simple lowercase → code point (UnicodeData.txt field 13, else itself)."))
 
 (defgeneric backend-simple-upcase (backend code-point)
-  (:documentation "Simple uppercase → code point."))
+  (:documentation "Simple uppercase → code point (UnicodeData.txt field 12, else itself)."))
 
 (defgeneric backend-simple-titlecase (backend code-point)
   (:documentation "Simple titlecase → code point."))

@@ -55,3 +55,52 @@
   (capability-or-skip :idna
     (ok (string= (idna-name-to-ascii "bücher.de") "xn--bcher-kva.de"))
     (ok (string= (idna-name-to-unicode "xn--bcher-kva.de") "bücher.de"))))
+
+;;; Contracts stated in the docstrings (egao1980/unicode-protocol#11).
+
+(deftest idna-map-contract
+  ;; IDNA-MAP: disallowed code points and, with :STD3, non-LDH ASCII signal.
+  (capability-or-skip :idna
+    (ok (signals (idna-map "a/b" :std3 t) 'unicode-idna-error) "std3: a/b signals")
+    (ok (signals (idna-map (string (code-char #x2488))) 'unicode-idna-error)
+        "disallowed U+2488 signals")
+    (ok (equal "a/b" (idna-map "a/b")) "without std3 a/b is kept")
+    (ok (equal "a.b" (idna-map "A.b")) "mapped: A -> a")))
+
+(deftest property-value-spelling
+  (capability-or-skip :properties
+    (ok (eq :basic-latin (unicode-block #\A)) "Block: long alias, hyphenated")
+    (ok (eq :single-quote (int-property #x27 :word-break)) "Word_Break: Single_Quote")
+    (ok (eq :midnumlet (int-property #x2019 :word-break)) "Word_Break: MidNumLet")
+    (ok (eq :lu (general-category #\A)) "General_Category: short alias")
+    (ok (eq :l (bidi-class #\A)) "Bidi_Class: short alias")
+    (ok (eq :na (east-asian-width #\A)) "East_Asian_Width: short alias")))
+
+(deftest script-value-spelling
+  (capability-or-skip :script
+    (ok (eq :canadian-aboriginal (script #x1400)) "Script: long alias, hyphenated")))
+
+(deftest unknown-property-signals-unsupported
+  (capability-or-skip :properties
+    (flet ((unsupported-p (thunk)
+             (handler-case (progn (funcall thunk) nil)
+               (unicode-unsupported (c) (eq :properties (unicode-error-capability c)))
+               (error () nil))))
+      (ok (unsupported-p (lambda () (binary-property-p #\A :no-such-property)))
+          "binary-property-p: unknown property -> unicode-unsupported :properties")
+      (ok (unsupported-p (lambda () (int-property #\A :no-such-property)))
+          "int-property: unknown property -> unicode-unsupported :properties"))))
+
+(deftest simple-case-mappings
+  ;; UnicodeData.txt simple mappings; CaseFolding.txt status C + S.
+  (capability-or-skip :casefold
+    (ok (= #x69 (simple-downcase #x130)) "simple-downcase U+0130")
+    (ok (= #x1F88 (simple-upcase #x1F80)) "simple-upcase U+1F80")
+    (ok (= #xDF (simple-casefold #x1E9E)) "simple-casefold U+1E9E -> U+00DF (S)")
+    (ok (= #xDF (simple-casefold #xDF)) "simple-casefold U+00DF stays (F only)")
+    (ok (= #xFB00 (simple-casefold #xFB00)) "simple-casefold U+FB00 stays (F only)")))
+
+(deftest casefold-cherokee
+  (capability-or-skip :casefold
+    (ok (string= (string (code-char #x13A0)) (casefold (string (code-char #x13A0)))))
+    (ok (string= (string (code-char #x13A0)) (casefold (string (code-char #xAB70)))))))
