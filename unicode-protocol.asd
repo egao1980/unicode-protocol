@@ -1,5 +1,5 @@
 (defsystem "unicode-protocol"
-  :version "0.1.3"
+  :version "0.2.0"
   :description "CLOS Unicode protocol for cl-stack (ICU-shaped: properties, normalize, case, IDNA, breaks, UnicodeSet)"
   :author "Nikolai Matiushev"
   :license "MIT"
@@ -24,7 +24,8 @@
   :pathname "tests"
   :serial t
   :components ((:file "package")
-               (:file "protocol-test"))
+               (:file "protocol-test")
+               (:file "registry-test"))
   :perform (test-op (o c)
              (unless (symbol-call :rove :run c)
                (error "tests failed for ~A" (component-name c)))))

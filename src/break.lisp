@@ -28,40 +28,40 @@
   "KIND ∈ (:grapheme :word :line :sentence). :grapheme = extended grapheme clusters."
   (check-type kind (member :grapheme :word :line :sentence))
   (backend-make-break-iterator
-   (require-capability :breaks (ensure-unicode-backend backend))
+   (require-capability :breaks backend)
    kind :locale locale))
 
 (defun break-set-text (iterator text &key (backend *unicode-backend*))
-  (backend-break-set-text (ensure-unicode-backend backend) iterator (string text))
+  (backend-break-set-text (ensure-unicode-backend backend :breaks) iterator (string text))
   iterator)
 
 (defun break-first (iterator &key (backend *unicode-backend*))
-  (backend-break-first (ensure-unicode-backend backend) iterator))
+  (backend-break-first (ensure-unicode-backend backend :breaks) iterator))
 
 (defun break-last (iterator &key (backend *unicode-backend*))
-  (backend-break-last (ensure-unicode-backend backend) iterator))
+  (backend-break-last (ensure-unicode-backend backend :breaks) iterator))
 
 (defun break-next (iterator &key (backend *unicode-backend*))
-  (backend-break-next (ensure-unicode-backend backend) iterator))
+  (backend-break-next (ensure-unicode-backend backend :breaks) iterator))
 
 (defun break-previous (iterator &key (backend *unicode-backend*))
-  (backend-break-previous (ensure-unicode-backend backend) iterator))
+  (backend-break-previous (ensure-unicode-backend backend :breaks) iterator))
 
 (defun break-current (iterator &key (backend *unicode-backend*))
-  (backend-break-current (ensure-unicode-backend backend) iterator))
+  (backend-break-current (ensure-unicode-backend backend :breaks) iterator))
 
 (defun break-following (iterator offset &key (backend *unicode-backend*))
-  (backend-break-following (ensure-unicode-backend backend) iterator offset))
+  (backend-break-following (ensure-unicode-backend backend :breaks) iterator offset))
 
 (defun break-preceding (iterator offset &key (backend *unicode-backend*))
-  (backend-break-preceding (ensure-unicode-backend backend) iterator offset))
+  (backend-break-preceding (ensure-unicode-backend backend :breaks) iterator offset))
 
 (defun break-is-boundary-p (iterator offset &key (backend *unicode-backend*))
-  (backend-break-is-boundary-p (ensure-unicode-backend backend) iterator offset))
+  (backend-break-is-boundary-p (ensure-unicode-backend backend :breaks) iterator offset))
 
 (defun map-breaks (function text &key (kind :grapheme) locale (backend *unicode-backend*))
   "Call FUNCTION with (start end) for each break unit in TEXT. Returns NIL."
-  (let* ((b (ensure-unicode-backend backend))
+  (let* ((b (ensure-unicode-backend backend :breaks))
          (it (make-break-iterator kind :locale locale :backend b))
          (s (string text)))
     (break-set-text it s :backend b)

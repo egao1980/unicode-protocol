@@ -31,40 +31,40 @@ a code point with no such row maps to itself. (simple-casefold #x1E9E) → #xDF,
 
 (defun casefold (string &key (backend *unicode-backend*))
   (backend-casefold
-   (require-capability :casefold (ensure-unicode-backend backend))
+   (require-capability :casefold backend)
    (string string)))
 
 (defun downcase (string &key (backend *unicode-backend*))
   (backend-downcase
-   (require-capability :casefold (ensure-unicode-backend backend))
+   (require-capability :casefold backend)
    (string string)))
 
 (defun upcase (string &key (backend *unicode-backend*))
   (backend-upcase
-   (require-capability :casefold (ensure-unicode-backend backend))
+   (require-capability :casefold backend)
    (string string)))
 
 (defun titlecase (string &key (backend *unicode-backend*))
   (backend-titlecase
-   (require-capability :casefold (ensure-unicode-backend backend))
+   (require-capability :casefold backend)
    (string string)))
 
 (defun simple-casefold (object &key (backend *unicode-backend*))
   (backend-simple-casefold
-   (require-capability :casefold (ensure-unicode-backend backend))
+   (require-capability :casefold backend)
    (ensure-code-point object)))
 
 (defun simple-downcase (object &key (backend *unicode-backend*))
   (backend-simple-downcase
-   (require-capability :casefold (ensure-unicode-backend backend))
+   (require-capability :casefold backend)
    (ensure-code-point object)))
 
 (defun simple-upcase (object &key (backend *unicode-backend*))
   (backend-simple-upcase
-   (require-capability :casefold (ensure-unicode-backend backend))
+   (require-capability :casefold backend)
    (ensure-code-point object)))
 
 (defun simple-titlecase (object &key (backend *unicode-backend*))
   (backend-simple-titlecase
-   (require-capability :casefold (ensure-unicode-backend backend))
+   (require-capability :casefold backend)
    (ensure-code-point object)))

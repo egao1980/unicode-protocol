@@ -11,6 +11,15 @@
     (ok (consp (backend-capabilities backend)))
     (ok (every #'keywordp (backend-capabilities backend)))))
 
+(deftest backend-registered-with-a-tier
+  ;; 0.2.0: loading a backend registers it; it names its tier (cl-stack#932).
+  (with-test-backend (backend)
+    (ok (member (backend-tier backend) *unicode-backend-tier-order*)
+        "tier is one of *unicode-backend-tier-order*")
+    (ok (find (class-of backend) (unicode-backends) :key #'class-of)
+        "the backend's class is registered")
+    (ok (backend-available-p backend) "available where the suite runs")))
+
 (deftest properties-ascii
   (capability-or-skip :properties
     (ok (eq (general-category #\A) :lu))

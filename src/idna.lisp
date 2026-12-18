@@ -20,22 +20,22 @@
 
 (defun idna-name-to-ascii (name &key options (backend *unicode-backend*))
   (backend-idna-name-to-ascii
-   (require-capability :idna (ensure-unicode-backend backend))
+   (require-capability :idna backend)
    (string name) :options options))
 
 (defun idna-name-to-unicode (name &key options (backend *unicode-backend*))
   (backend-idna-name-to-unicode
-   (require-capability :idna (ensure-unicode-backend backend))
+   (require-capability :idna backend)
    (string name) :options options))
 
 (defun idna-label-to-ascii (label &key options (backend *unicode-backend*))
   (backend-idna-label-to-ascii
-   (require-capability :idna (ensure-unicode-backend backend))
+   (require-capability :idna backend)
    (string label) :options options))
 
 (defun idna-label-to-unicode (label &key options (backend *unicode-backend*))
   (backend-idna-label-to-unicode
-   (require-capability :idna (ensure-unicode-backend backend))
+   (require-capability :idna backend)
    (string label) :options options))
 
 (defun idna-map (string &key std3 transitional (backend *unicode-backend*))
@@ -54,5 +54,5 @@ CONTEXTJ).
 
 The conformance suite (system unicode-protocol/conformance) checks these."
   (backend-idna-map
-   (require-capability :idna (ensure-unicode-backend backend))
+   (require-capability :idna backend)
    (string string) :std3 std3 :transitional transitional))

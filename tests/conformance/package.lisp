@@ -10,15 +10,17 @@
 
 (defvar *test-backend-maker* nil
   "Thunk → UNICODE-BACKEND for the current conformance run.
-If NIL, uses the already-installed *UNICODE-BACKEND*.")
+If NIL, uses ENSURE-UNICODE-BACKEND (*UNICODE-BACKEND*, else the registry's
+default).")
 
 (defmacro with-test-backend ((backend) &body body)
-  "Bind BACKEND from *TEST-BACKEND-MAKER* (or *UNICODE-BACKEND*) and run BODY under WITH-UNICODE-BACKEND."
+  "Bind BACKEND from *TEST-BACKEND-MAKER* (or the default backend: the one
+set explicitly, else the registry's choice) and run BODY under
+WITH-UNICODE-BACKEND."
   (let ((b (gensym "BACKEND")))
     `(let* ((,b (if *test-backend-maker*
                     (funcall *test-backend-maker*)
-                    (or *unicode-backend*
-                        (error "No unicode backend: set *test-backend-maker* or *unicode-backend*"))))
+                    (ensure-unicode-backend)))
             (,backend ,b))
        (with-unicode-backend ,b
          ,@body))))

@@ -32,7 +32,7 @@ the long property name from PropertyAliases.txt, downcased, _ → -.
 A PROPERTY the backend cannot answer (unknown, or not in its data) signals
 UNICODE-UNSUPPORTED with capability :PROPERTIES; it never returns NIL for it."
   (backend-binary-property-p
-   (require-capability :properties (ensure-unicode-backend backend))
+   (require-capability :properties backend)
    (ensure-code-point object) property))
 
 (defun int-property (object property &key (backend *unicode-backend*))
@@ -52,7 +52,7 @@ Value spelling:
 A PROPERTY the backend cannot answer signals UNICODE-UNSUPPORTED with
 capability :PROPERTIES."
   (backend-int-property
-   (require-capability :properties (ensure-unicode-backend backend))
+   (require-capability :properties backend)
    (ensure-code-point object) property))
 
 (defun general-category (object &key (backend *unicode-backend*))
@@ -70,7 +70,7 @@ capability :PROPERTIES."
   (int-property object :block :backend backend))
 
 (defun script (object &key (backend *unicode-backend*))
-  (require-capability :script (ensure-unicode-backend backend))
+  (require-capability :script backend)
   (int-property object :script :backend backend))
 
 (defgeneric backend-script-extensions (backend code-point)
@@ -78,7 +78,7 @@ capability :PROPERTIES."
 
 (defun script-extensions (object &key (backend *unicode-backend*))
   (backend-script-extensions
-   (require-capability :script (ensure-unicode-backend backend))
+   (require-capability :script backend)
    (ensure-code-point object)))
 
 (defun east-asian-width (object &key (backend *unicode-backend*))
@@ -87,7 +87,7 @@ capability :PROPERTIES."
 (defun unicode-name (object &key (choice :unicode) (backend *unicode-backend*))
   "Unicode character name (ICU u_charName). Named UNICODE-NAME to avoid CL:CHAR-NAME."
   (backend-char-name
-   (require-capability :char-name (ensure-unicode-backend backend))
+   (require-capability :char-name backend)
    (ensure-code-point object) :choice choice))
 
 (defun unicode-name-alias (object &key (backend *unicode-backend*))
@@ -95,17 +95,17 @@ capability :PROPERTIES."
 
 (defun lookup-name (name &key (backend *unicode-backend*))
   (backend-lookup-name
-   (require-capability :char-name (ensure-unicode-backend backend))
+   (require-capability :char-name backend)
    name))
 
 (defun numeric-value (object &key (backend *unicode-backend*))
   (backend-numeric-value
-   (require-capability :properties (ensure-unicode-backend backend))
+   (require-capability :properties backend)
    (ensure-code-point object)))
 
 (defun digit-value (object &key (radix 10) (backend *unicode-backend*))
   (backend-digit-value
-   (require-capability :properties (ensure-unicode-backend backend))
+   (require-capability :properties backend)
    (ensure-code-point object) :radix radix))
 
 (defun mirrored-p (object &key (backend *unicode-backend*))
@@ -113,12 +113,12 @@ capability :PROPERTIES."
 
 (defun mirror-char (object &key (backend *unicode-backend*))
   (backend-mirror-char
-   (require-capability :properties (ensure-unicode-backend backend))
+   (require-capability :properties backend)
    (ensure-code-point object)))
 
 (defun age (object &key (backend *unicode-backend*))
   (backend-age
-   (require-capability :properties (ensure-unicode-backend backend))
+   (require-capability :properties backend)
    (ensure-code-point object)))
 
 (defgeneric backend-property-value-name (backend property value &key short)
@@ -126,7 +126,7 @@ capability :PROPERTIES."
 
 (defun property-value-name (property value &key short (backend *unicode-backend*))
   (backend-property-value-name
-   (require-capability :properties (ensure-unicode-backend backend))
+   (require-capability :properties backend)
    property value :short short))
 
 ;;; Predicates — ICU u_isUAlphabetic-style sugar over binary/int properties.
@@ -170,15 +170,15 @@ capability :PROPERTIES."
   (binary-property-p object :ideographic :backend backend))
 
 (defun emoji-p (object &key (backend *unicode-backend*))
-  (require-capability :emoji (ensure-unicode-backend backend))
+  (require-capability :emoji backend)
   (binary-property-p object :emoji :backend backend))
 
 (defun emoji-presentation-p (object &key (backend *unicode-backend*))
-  (require-capability :emoji (ensure-unicode-backend backend))
+  (require-capability :emoji backend)
   (binary-property-p object :emoji-presentation :backend backend))
 
 (defun extended-pictographic-p (object &key (backend *unicode-backend*))
-  (require-capability :emoji (ensure-unicode-backend backend))
+  (require-capability :emoji backend)
   (binary-property-p object :extended-pictographic :backend backend))
 
 (defun identifier-start-p (object &key (backend *unicode-backend*))

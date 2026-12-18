@@ -19,6 +19,14 @@
    #:with-unicode-backend
    #:ensure-unicode-backend
    #:require-capability
+   #:backend-tier
+   #:backend-available-p
+   #:*unicode-backend-tier-order*
+   #:*unicode-backend-preference*
+   #:register-unicode-backend
+   #:unregister-unicode-backend
+   #:unicode-backends
+   #:default-unicode-backend
 
    ;; backend GFs (for backend implementors)
    #:backend-binary-property-p
