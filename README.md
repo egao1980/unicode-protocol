@@ -21,13 +21,13 @@ Lispy **CLOS** Unicode for [cl-stack](https://github.com/egao1980/cl-stack) — 
 | `UnicodeSet` | `make-unicode-set` / `uset-contains-p` / `uset-span` |
 
 ```lisp
-(asdf:load-system "unicode-backend-icu")   ; forthcoming
+(asdf:load-system "cl-stack-unicode")    ; protocol + the best backend for this Lisp
 (stack-unicode:normalize "é" :form :nfc)
 (stack-unicode:alphabetic-p #\A)
 (stack-unicode:idna-name-to-ascii "bücher.de")
 ```
 
-Backends (planned): `unicode-backend-icu` (ICU4C overlays), `unicode-backend-cl-unicode`, `unicode-backend-sbcl`.
+Backends, best first: `unicode-backend-icu` (ICU4C through cl-stack-icu; `unicode-backend-icu4j` on ABCL), `unicode-backend-sbcl`, `unicode-backend-cl-unicode`.
 
 `cl-idna` will rearrange onto this protocol later.
 

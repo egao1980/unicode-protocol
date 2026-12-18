@@ -29,51 +29,51 @@
 
 (defun make-unicode-set (&key pattern freeze (backend *unicode-backend*))
   (backend-make-unicode-set
-   (require-capability :uset (ensure-unicode-backend backend))
+   (require-capability :uset backend)
    :pattern pattern :freeze freeze))
 
 (defun uset-contains-p (set object &key (backend *unicode-backend*))
-  (backend-uset-contains-p (ensure-unicode-backend backend) set
+  (backend-uset-contains-p (ensure-unicode-backend backend :uset) set
                            (if (or (characterp object) (integerp object))
                                (ensure-code-point object)
                                object)))
 
 (defun uset-span (set string &key (start 0) end (contained t) (backend *unicode-backend*))
-  (backend-uset-span (ensure-unicode-backend backend) set (string string)
+  (backend-uset-span (ensure-unicode-backend backend :uset) set (string string)
                      :start start :end end :contained contained))
 
 (defun uset-span-back (set string &key start end (contained t) (backend *unicode-backend*))
-  (backend-uset-span-back (ensure-unicode-backend backend) set (string string)
+  (backend-uset-span-back (ensure-unicode-backend backend :uset) set (string string)
                           :start start :end end :contained contained))
 
 (defun uset-size (set &key (backend *unicode-backend*))
-  (backend-uset-size (ensure-unicode-backend backend) set))
+  (backend-uset-size (ensure-unicode-backend backend :uset) set))
 
 (defun uset-empty-p (set &key (backend *unicode-backend*))
-  (backend-uset-empty-p (ensure-unicode-backend backend) set))
+  (backend-uset-empty-p (ensure-unicode-backend backend :uset) set))
 
 (defun uset-complement (set &key (backend *unicode-backend*))
-  (backend-uset-complement (ensure-unicode-backend backend) set)
+  (backend-uset-complement (ensure-unicode-backend backend :uset) set)
   set)
 
 (defun uset-add (set object &key (backend *unicode-backend*))
-  (backend-uset-add (ensure-unicode-backend backend) set
+  (backend-uset-add (ensure-unicode-backend backend :uset) set
                     (if (or (characterp object) (integerp object))
                         (ensure-code-point object)
                         object))
   set)
 
 (defun uset-remove (set object &key (backend *unicode-backend*))
-  (backend-uset-remove (ensure-unicode-backend backend) set
+  (backend-uset-remove (ensure-unicode-backend backend :uset) set
                        (if (or (characterp object) (integerp object))
                            (ensure-code-point object)
                            object))
   set)
 
 (defun uset-retain (set other &key (backend *unicode-backend*))
-  (backend-uset-retain (ensure-unicode-backend backend) set other)
+  (backend-uset-retain (ensure-unicode-backend backend :uset) set other)
   set)
 
 (defun uset-clear (set &key (backend *unicode-backend*))
-  (backend-uset-clear (ensure-unicode-backend backend) set)
+  (backend-uset-clear (ensure-unicode-backend backend :uset) set)
   set)
