@@ -29,7 +29,7 @@ Lispy **CLOS** Unicode for [cl-stack](https://github.com/egao1980/cl-stack) — 
 
 Backends, best first: `unicode-backend-icu` (ICU4C through cl-stack-icu; `unicode-backend-icu4j` on ABCL), `unicode-backend-sbcl`, `unicode-backend-cl-unicode`.
 
-`cl-idna` will rearrange onto this protocol later.
+IDNA conversions use ICU defaults. STD3, bidirectional and joiner checks are opt-in. Pass `:options '(:std3 :check-bidi :check-contextj)` for all three, or select checks individually. Portable backend versions before 0.6.0 enabled them by default.
 
 ## Choosing a backend (0.2.0)
 

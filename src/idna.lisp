@@ -19,21 +19,29 @@
   (:documentation "UTS #46 mapping step only (no Punycode). Contract: see IDNA-MAP."))
 
 (defun idna-name-to-ascii (name &key options (backend *unicode-backend*))
+  "Convert NAME to ASCII. OPTIONS is a list of independent opt-in keywords.
+:STD3 restricts ASCII characters, :CHECK-BIDI checks bidirectional text,
+and :CHECK-CONTEXTJ validates joiner context. All three are off by default.
+:TRANSITIONAL selects transitional mapping. :VERIFY-DNS-LENGTH checks
+label and name lengths on conversion to ASCII."
   (backend-idna-name-to-ascii
    (require-capability :idna backend)
    (string name) :options options))
 
 (defun idna-name-to-unicode (name &key options (backend *unicode-backend*))
+  "Convert NAME to Unicode. See IDNA-NAME-TO-ASCII for the validation options."
   (backend-idna-name-to-unicode
    (require-capability :idna backend)
    (string name) :options options))
 
 (defun idna-label-to-ascii (label &key options (backend *unicode-backend*))
+  "Convert LABEL to ASCII using the options of IDNA-NAME-TO-ASCII."
   (backend-idna-label-to-ascii
    (require-capability :idna backend)
    (string label) :options options))
 
 (defun idna-label-to-unicode (label &key options (backend *unicode-backend*))
+  "Convert LABEL to Unicode using the options of IDNA-NAME-TO-UNICODE."
   (backend-idna-label-to-unicode
    (require-capability :idna backend)
    (string label) :options options))
