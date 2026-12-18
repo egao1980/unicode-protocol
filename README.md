@@ -31,6 +31,30 @@ Backends (planned): `unicode-backend-icu` (ICU4C overlays), `unicode-backend-cl-
 
 `cl-idna` will rearrange onto this protocol later.
 
+## Choosing a backend (0.2.0)
+
+Several backends can be loaded at once. Loading one **registers** it; it does not take over. The protocol picks, the same way whatever the load order:
+
+1. `*unicode-backend*`, when set (`use-unicode-backend`, `with-unicode-backend`, or a `:backend` argument). An explicit backend never falls through: a capability it lacks signals `unicode-unsupported`.
+2. Otherwise (`*unicode-backend*` is `nil`, the default) the best **registered, available** backend that has the capability the call needs:
+   - `*unicode-backend-preference*`: class names or instances, tried first, in order (empty by default);
+   - then the tier, in `*unicode-backend-tier-order*` = `(:cl-stack :native :pure-lisp)`: a cl-stack backend (`unicode-backend-icu`, `unicode-backend-icu4j` on ABCL), then the implementation's own tables (`unicode-backend-sbcl`), then pure Lisp (`unicode-backend-cl-unicode`);
+   - same tier: registered first wins.
+
+```lisp
+(stack-unicode:unicode-backends)              ; registered, best first
+(stack-unicode:default-unicode-backend)       ; what a call without :backend uses
+(stack-unicode:default-unicode-backend :idna) ; … for an IDNA call
+(let ((stack-unicode:*unicode-backend-preference* '(unicode-backend-cl-unicode:cl-unicode-backend)))
+  (stack-unicode:casefold "Straße"))          ; prefer one backend for a while
+```
+
+Backend authors: `(register-unicode-backend (make-instance 'my-backend))` at load, and methods on `backend-tier` (`:cl-stack`, `:native` or `:pure-lisp`; the default is `:pure-lisp`) and, when the backend can be loaded but not used here, `backend-available-p`. `unregister-unicode-backend` takes an instance or a class name. Re-registering a class replaces its entry.
+
+Break iterators and Unicode sets: the calls after `make-break-iterator` / `make-unicode-set` choose by `:breaks` / `:uset`, so they reach the backend that made the object while the registry stays the same.
+
+Consumers: depend on [`cl-stack-unicode`](https://github.com/egao1980/cl-stack-unicode), which brings the best backend this Lisp and platform have, instead of naming a backend.
+
 ## Contracts (0.1.3)
 
 Stated in the docstrings; the shared suite `unicode-protocol/conformance` checks them (backends set `*test-backend-maker*` and run it).
