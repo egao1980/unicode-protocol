@@ -65,6 +65,19 @@
     (ok (string= (idna-name-to-ascii "bücher.de") "xn--bcher-kva.de"))
     (ok (string= (idna-name-to-unicode "xn--bcher-kva.de") "bücher.de"))))
 
+(deftest idna-opt-in-checks
+  (capability-or-skip :idna
+    (flet ((check (label option)
+             (dolist (convert (list #'idna-name-to-ascii #'idna-label-to-ascii
+                                    #'idna-name-to-unicode #'idna-label-to-unicode))
+               (ok (stringp (funcall convert label)))
+               (ok (signals (funcall convert label :options (list option))
+                            'unicode-idna-error)
+                   (symbol-name option)))))
+      (check "a_b" :std3)
+      (check (format nil "~Ca" (code-char #x05D0)) :check-bidi)
+      (check (format nil "a~Cb" (code-char #x200D)) :check-contextj))))
+
 ;;; Contracts stated in the docstrings (egao1980/unicode-protocol#11).
 
 (deftest idna-map-contract
