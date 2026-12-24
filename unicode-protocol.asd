@@ -20,7 +20,7 @@
   :in-order-to ((test-op (test-op "unicode-protocol/tests"))))
 
 (defsystem "unicode-protocol/tests"
-  :depends-on ("unicode-protocol" "rove")
+  :depends-on ("unicode-protocol" (:version "rove" "0.15.1") (:version "rove-fixtures" "0.1.2"))
   :pathname "tests"
   :serial t
   :components ((:file "package")
@@ -33,7 +33,7 @@
 ;;; Shared Rove suite — backends set *TEST-BACKEND-MAKER* and call (rove:run this).
 (defsystem "unicode-protocol/conformance"
   :description "Backend-agnostic unicode-protocol conformance suite (Rove)"
-  :depends-on ("unicode-protocol" "rove")
+  :depends-on ("unicode-protocol" (:version "rove" "0.15.1"))
   :pathname "tests/conformance"
   :serial t
   :components ((:file "package")
