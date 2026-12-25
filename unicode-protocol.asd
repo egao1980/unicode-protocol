@@ -37,5 +37,6 @@
   :pathname "tests/conformance"
   :serial t
   :components ((:file "package")
-               (:file "suite")))
+               (:file "suite")
+               (:file "positions")))
   ;; Backends set *test-backend-maker* then (rove:run (asdf:find-system "unicode-protocol/conformance")).
