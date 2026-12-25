@@ -7,13 +7,17 @@
          :documentation "One of :grapheme :word :line :sentence.")
    (raw :initarg :raw :accessor break-raw :initform nil
         :documentation "Backend handle / state (e.g. ICU UBreakIterator + text buffer)."))
-  (:documentation "Text boundary iterator (UAX #29 / ICU BreakIterator)."))
+  (:documentation "Text boundary iterator (UAX #29 / ICU BreakIterator). Every position it
+takes or answers is an index of the text as a Lisp string, 0 to its length,
+whatever the backend works in."))
 
 (defgeneric backend-make-break-iterator (backend kind &key locale)
   (:documentation "→ break-iterator. LOCALE reserved; locale-sensitive word/line may need l10n data."))
 
 (defgeneric backend-break-set-text (backend iterator text)
-  (:documentation "Bind TEXT into ITERATOR."))
+  (:documentation "Bind TEXT, a string, into ITERATOR. The positions the other
+BACKEND-BREAK- functions take and answer are indices of TEXT: a backend that
+works in UTF-16 or UTF-8 converts them."))
 
 (defgeneric backend-break-first (backend iterator))
 (defgeneric backend-break-last (backend iterator))
@@ -60,7 +64,9 @@
   (backend-break-is-boundary-p (ensure-unicode-backend backend :breaks) iterator offset))
 
 (defun map-breaks (function text &key (kind :grapheme) locale (backend *unicode-backend*))
-  "Call FUNCTION with (start end) for each break unit in TEXT. Returns NIL."
+  "Call FUNCTION with (start end) for each break unit in TEXT. Returns NIL.
+Start and end are bounding indices of TEXT, as SUBSEQ takes them; the units
+follow each other and cover the whole of TEXT."
   (let* ((b (ensure-unicode-backend backend :breaks))
          (it (make-break-iterator kind :locale locale :backend b))
          (s (string text)))

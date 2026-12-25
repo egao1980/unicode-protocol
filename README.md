@@ -65,6 +65,17 @@ Stated in the docstrings; the shared suite `unicode-protocol/conformance` checks
 - **Unknown properties:** `binary-property-p` / `int-property` on a property the backend cannot answer signal `unicode-unsupported` with capability `:properties`, never `nil` or an implementation error.
 - **Simple case mappings:** `simple-casefold` is CaseFolding.txt status C + S only; with no such row the code point maps to itself (`#xDF` → `#xDF`, `#xFB00` → `#xFB00`, `#x1E9E` → `#xDF`).
 
+## Positions (0.2.2)
+
+Every position is an **index of the Lisp string**, as `char` and `subseq` take it: the `start` and `end` of `map-breaks`, what the break iterator takes and answers, `:start` / `:end` and the answer of `uset-span` / `uset-span-back`. A backend whose library counts UTF-16 or UTF-8 units converts. The units of `map-breaks` cover the whole text.
+
+```lisp
+(stack-unicode:map-breaks (lambda (start end) (print (list start end))) "a😀bc")
+;; (0 1) (1 2) (2 3) (3 4)
+```
+
+An index counts characters of the implementation. Where a character is a code point (SBCL), `😀` is one index, as above. Where strings are UTF-16 (ABCL), it is a surrogate pair and takes two: `(0 1) (1 3) (3 4) (4 5)`. `(subseq text start end)` is the unit on both. The shared suite states its cases by the length of each piece, so it holds on both; this version's own run was on SBCL.
+
 ## License
 
 MIT

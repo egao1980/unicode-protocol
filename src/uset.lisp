@@ -15,9 +15,13 @@
   (:documentation "OBJECT is code-point or string."))
 
 (defgeneric backend-uset-span (backend set string &key start end contained)
-  (:documentation "→ end index of span. CONTAINED T = span while in set."))
+  (:documentation "→ end index in STRING of the span that begins at START.
+CONTAINED T = span while in set, NIL = while not in set. START, END and the
+answer are indices of STRING, not of the part."))
 
-(defgeneric backend-uset-span-back (backend set string &key start end contained))
+(defgeneric backend-uset-span-back (backend set string &key start end contained)
+  (:documentation "→ start index in STRING of the span that ends at END, not
+below START. Indices as in BACKEND-USET-SPAN."))
 
 (defgeneric backend-uset-size (backend set))
 (defgeneric backend-uset-empty-p (backend set))
