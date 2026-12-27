@@ -35,14 +35,18 @@ UNICODE-UNSUPPORTED with capability :PROPERTIES; it never returns NIL for it."
    (require-capability :properties backend)
    (ensure-code-point object) property))
 
+(defun %int-property-capability (property)
+  "The capability a backend needs to answer the enumerated PROPERTY."
+  (if (eq property :joining-type) :joining-type :properties))
+
 (defun int-property (object property &key (backend *unicode-backend*))
   "ICU getIntPropertyValue. Returns keyword or integer depending on PROPERTY.
 PROPERTY: the long property name from PropertyAliases.txt, downcased, _ → -
 \(:general-category, :script, :block, :word-break, :line-break …).
 
 Value spelling:
-- General_Category, Bidi_Class, East_Asian_Width: the short alias, downcased
-  (:lu, :nd, :l, :al, :na, :w).
+- General_Category, Bidi_Class, East_Asian_Width, Joining_Type: the short
+  alias, downcased (:lu, :nd, :l, :al, :na, :w).
 - Canonical_Combining_Class: an integer.
 - Every other enumerated property (Script, Block, Word_Break, Line_Break,
   Sentence_Break, Grapheme_Cluster_Break, …): the long alias from
@@ -50,9 +54,10 @@ Value spelling:
   :canadian-aboriginal, :single-quote, :midnumlet).
 
 A PROPERTY the backend cannot answer signals UNICODE-UNSUPPORTED with
-capability :PROPERTIES."
+capability :PROPERTIES. Joining_Type has a capability of its own,
+:JOINING-TYPE: a backend without the data (sb-unicode) is passed over."
   (backend-int-property
-   (require-capability :properties backend)
+   (require-capability (%int-property-capability property) backend)
    (ensure-code-point object) property))
 
 (defun general-category (object &key (backend *unicode-backend*))
@@ -83,6 +88,11 @@ capability :PROPERTIES."
 
 (defun east-asian-width (object &key (backend *unicode-backend*))
   (int-property object :east-asian-width :backend backend))
+
+(defun joining-type (object &key (backend *unicode-backend*))
+  "Joining_Type (DerivedJoiningType.txt) as :l :d :r :c :t or :u, the default.
+RFC 5892 appendix A.1 needs it for ZERO WIDTH NON-JOINER."
+  (int-property object :joining-type :backend backend))
 
 (defun unicode-name (object &key (choice :unicode) (backend *unicode-backend*))
   "Unicode character name (ICU u_charName). Named UNICODE-NAME to avoid CL:CHAR-NAME."

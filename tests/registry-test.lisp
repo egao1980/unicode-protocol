@@ -83,6 +83,20 @@ that order; unregister them afterwards."
         "an explicit backend never falls through")
     (ok (signals (idna-map "x" :backend s) 'unicode-unsupported))))
 
+(defmethod backend-int-property ((b fake-backend) code-point property)
+  (list (class-name (class-of b)) code-point property))
+
+(deftest joining-type-has-its-own-capability
+  ;; #9: sb-unicode has :properties but no Joining_Type data
+  (with-fakes ((n fake-native :caps '(:properties))
+               (p fake-pure :caps '(:properties :joining-type)))
+    (ok (equal '(fake-pure 65 :joining-type) (joining-type #\A)))
+    (ok (equal '(fake-pure 65 :joining-type) (int-property #\A :joining-type)))
+    (ok (equal '(fake-native 65 :script) (int-property #\A :script)))
+    (ok (handler-case (progn (joining-type #\A :backend n) nil)
+          (unicode-unsupported (c) (eq :joining-type (unicode-error-capability c))))
+        "an explicit backend never falls through")))
+
 (deftest preference-overrides-tier
   (with-fakes ((s fake-stack) (p fake-pure))
     (let ((*unicode-backend-preference* '(fake-pure)))

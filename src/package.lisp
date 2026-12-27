@@ -184,6 +184,7 @@
    #:uset-add
    #:uset-remove
    #:uset-retain
-   #:uset-clear))
+   #:uset-clear
+   #:joining-type))
 
 (in-package #:unicode-protocol)
