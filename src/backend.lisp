@@ -15,8 +15,8 @@ the capability it needs (DEFAULT-UNICODE-BACKEND).")
   (:documentation "List of capability keywords this backend implements.
 Known keywords:
   :properties :normalize :casefold :idna :breaks :uset
-  :nfkc-casefold :script :emoji :char-name
-Partial backends (e.g. sb-unicode) omit :idna.")
+  :nfkc-casefold :script :emoji :char-name :joining-type
+Partial backends (e.g. sb-unicode) omit :idna and :joining-type.")
   (:method ((backend unicode-backend)) '()))
 
 ;;; Registry. Loading a backend registers it; the protocol picks, the same

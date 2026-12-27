@@ -61,8 +61,9 @@ Stated in the docstrings; the shared suite `unicode-protocol/conformance` checks
 
 - **`idna-map`:** UTS #46 Map step only (no normalization, no Punycode, no label checks). A disallowed code point signals `unicode-idna-error`; it is not kept for a later step. `:std3 t` also signals for ASCII outside `a-z A-Z 0-9 - .`. `(idna-map "a/b")` → `"a/b"`; `(idna-map "a/b" :std3 t)` and `(idna-map "⒈")` signal. `:transitional t` maps deviations (`ß` → `ss`).
 - **Property names:** the long name from PropertyAliases.txt, downcased, `_` → `-` (`:white-space`, `:word-break`).
-- **Property values:** General_Category, Bidi_Class and East_Asian_Width use the short alias (`:lu`, `:l`, `:na`); Canonical_Combining_Class is an integer; every other enumerated property uses the long alias from PropertyValueAliases.txt, downcased, `_` and space → `-`: `(unicode-block #\A)` → `:basic-latin`, `(script #x1400)` → `:canadian-aboriginal`, Word_Break of `'` → `:single-quote`.
+- **Property values:** General_Category, Bidi_Class, East_Asian_Width and Joining_Type use the short alias (`:lu`, `:l`, `:na`, `:d`); Canonical_Combining_Class is an integer; every other enumerated property uses the long alias from PropertyValueAliases.txt, downcased, `_` and space → `-`: `(unicode-block #\A)` → `:basic-latin`, `(script #x1400)` → `:canadian-aboriginal`, Word_Break of `'` → `:single-quote`.
 - **Unknown properties:** `binary-property-p` / `int-property` on a property the backend cannot answer signal `unicode-unsupported` with capability `:properties`, never `nil` or an implementation error.
+- **Joining_Type (0.3.0):** `(joining-type #x628)` → `:d`, also `(int-property cp :joining-type)`; `:l :d :r :c :t`, else `:u`. It has its own capability, `:joining-type`: a backend without the data (`unicode-backend-sbcl`) is passed over for one that has it.
 - **Simple case mappings:** `simple-casefold` is CaseFolding.txt status C + S only; with no such row the code point maps to itself (`#xDF` → `#xDF`, `#xFB00` → `#xFB00`, `#x1E9E` → `#xDF`).
 
 ## Positions (0.2.2)

@@ -98,6 +98,21 @@
     (ok (eq :l (bidi-class #\A)) "Bidi_Class: short alias")
     (ok (eq :na (east-asian-width #\A)) "East_Asian_Width: short alias")))
 
+(deftest joining-type-values
+  ;; DerivedJoiningType.txt: one code point of each value, and the default
+  (capability-or-skip :joining-type
+    (loop for (code-point value) in '((#xA872 :l)   ; PHAGS-PA SUPERFIXED LETTER RA
+                                      (#x0628 :d)   ; ARABIC LETTER BEH
+                                      (#x0627 :r)   ; ARABIC LETTER ALEF
+                                      (#x0640 :c)   ; ARABIC TATWEEL
+                                      (#x064B :t)   ; ARABIC FATHATAN
+                                      (#x200D :c)   ; ZERO WIDTH JOINER
+                                      (#x200C :u)   ; ZERO WIDTH NON-JOINER
+                                      (#x0041 :u)
+                                      (#x0378 :u))  ; unassigned
+          do (ok (eq value (joining-type code-point)) (format nil "U+~4,'0X ~(~A~)" code-point value))
+             (ok (eq value (int-property code-point :joining-type))))))
+
 (deftest script-value-spelling
   (capability-or-skip :script
     (ok (eq :canadian-aboriginal (script #x1400)) "Script: long alias, hyphenated")))
