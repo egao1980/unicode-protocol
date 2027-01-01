@@ -58,6 +58,7 @@
    #:backend-idna-label-to-ascii
    #:backend-idna-label-to-unicode
    #:backend-idna-map
+   #:backend-break-kinds
    #:backend-make-break-iterator
    #:backend-break-set-text
    #:backend-break-first

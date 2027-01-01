@@ -1,5 +1,5 @@
 (defsystem "unicode-protocol"
-  :version "0.3.0"
+  :version "0.4.0"
   :description "CLOS Unicode protocol for cl-stack (ICU-shaped: properties, normalize, case, IDNA, breaks, UnicodeSet)"
   :author "Nikolai Matiushev"
   :license "MIT"

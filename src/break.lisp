@@ -11,6 +11,13 @@
 takes or answers is an index of the text as a Lisp string, 0 to its length,
 whatever the backend works in."))
 
+(defgeneric backend-break-kinds (backend)
+  (:documentation "The kinds BACKEND's break iterators come in: a subset of
+(:grapheme :word :line :sentence). MAKE-BREAK-ITERATOR refuses the others.
+It matters only for a backend with the capability :BREAKS; the default is all
+four.")
+  (:method ((backend unicode-backend)) '(:grapheme :word :line :sentence)))
+
 (defgeneric backend-make-break-iterator (backend kind &key locale)
   (:documentation "→ break-iterator. LOCALE reserved; locale-sensitive word/line may need l10n data."))
 
@@ -29,11 +36,16 @@ works in UTF-16 or UTF-8 converts them."))
 (defgeneric backend-break-is-boundary-p (backend iterator offset))
 
 (defun make-break-iterator (kind &key locale (backend *unicode-backend*))
-  "KIND ∈ (:grapheme :word :line :sentence). :grapheme = extended grapheme clusters."
+  "KIND ∈ (:grapheme :word :line :sentence). :grapheme = extended grapheme clusters.
+Signals UNICODE-UNSUPPORTED when the backend lacks :BREAKS, or KIND is not one
+of its BACKEND-BREAK-KINDS."
   (check-type kind (member :grapheme :word :line :sentence))
-  (backend-make-break-iterator
-   (require-capability :breaks backend)
-   kind :locale locale))
+  (let ((backend (require-capability :breaks backend)))
+    (unless (member kind (backend-break-kinds backend) :test #'eq)
+      (error 'unicode-unsupported
+             :capability :breaks
+             :message (format nil "backend ~a has no ~s breaks" backend kind)))
+    (backend-make-break-iterator backend kind :locale locale)))
 
 (defun break-set-text (iterator text &key (backend *unicode-backend*))
   (backend-break-set-text (ensure-unicode-backend backend :breaks) iterator (string text))
