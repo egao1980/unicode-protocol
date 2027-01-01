@@ -77,6 +77,10 @@ Every position is an **index of the Lisp string**, as `char` and `subseq` take i
 
 An index counts characters of the implementation. Where a character is a code point (SBCL), `😀` is one index, as above. Where strings are UTF-16 (ABCL), it is a surrogate pair and takes two: `(0 1) (1 3) (3 4) (4 5)`. `(subseq text start end)` is the unit on both. The shared suite states its cases by the length of each piece, so it holds on both; this version's own run was on SBCL.
 
+## Break kinds (0.4.0)
+
+`:breaks` is four kinds: `:grapheme` and `:word` (UAX #29), `:sentence`, `:line` (UAX #14). `(backend-break-kinds backend)` lists the ones a backend has; the default is all four. `make-break-iterator` and `map-breaks` signal `unicode-unsupported` with capability `:breaks` for another kind. `unicode-backend-cl-unicode` has `:grapheme` and `:word`.
+
 ## License
 
 MIT

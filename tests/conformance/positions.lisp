@@ -64,7 +64,21 @@ CHAR-CODE-LIMIT."
      (:line '((#x10428 #x10429 #x20) (#x1F600 #x20) (#x62 #x63)))
      (:sentence '((#x1F600 #x2E #x20) (#x41 #x62 #x2E #x20) (#x43 #x1F600))))
   (capability-or-skip :breaks
-    (ok (equal (%units pieces) (%map-units (%join pieces) kind)))))
+    (if (member kind (backend-break-kinds backend))
+        (ok (equal (%units pieces) (%map-units (%join pieces) kind)))
+        (skip (format nil "backend has no ~s breaks" kind)))))
+
+(deftest missing-break-kinds-signal-unsupported
+  (capability-or-skip :breaks
+    (let ((missing (set-difference '(:grapheme :word :line :sentence)
+                                   (backend-break-kinds backend))))
+      (if missing
+          (dolist (kind missing)
+            (ok (eq :breaks (handler-case (make-break-iterator kind)
+                              (unicode-unsupported (condition)
+                                (unicode-error-capability condition))))
+                (format nil "~s" kind)))
+          (skip "backend has every kind")))))
 
 (deftest breaks-cover-a-lone-surrogate
   (capability-or-skip :breaks
